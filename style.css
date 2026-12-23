@@ -1,0 +1,131 @@
+:root { --ink: #1c2430; --sub: #5a6675; --line: #dfe4ea; --accent: #1f6fd0; --accent-soft: #e8f1fd; }
+body { background: #f5f7f9; color: var(--ink); }
+main, .toolbar-inner, header.site, footer.site { max-width: 1320px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+header.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; padding-top: .75rem; padding-bottom: .5rem; }
+header.site span, footer.site { font-size: .8rem; color: var(--sub); }
+footer.site { padding-top: 1.5rem; padding-bottom: 2rem; }
+footer.site p { margin-bottom: .25rem; }
+main > h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 .75rem; }
+.label { font-size: .75rem; color: var(--sub); }
+
+/* 上に固定する選択欄 */
+.toolbar { position: sticky; top: 0; z-index: 10; background: #fff; border-block: 1px solid var(--line); box-shadow: 0 2px 6px rgba(20, 30, 50, .05); }
+.toolbar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-top: .5rem; padding-bottom: .5rem; }
+/* 見出しは、どちらの欄も上に置く */
+.company { display: flex; flex-direction: column; }
+.company .form-select { min-width: 15rem; font-weight: 600; }
+
+/* 横並びの選択 */
+.choices { min-width: 0; }
+.choices legend { float: none; margin: 0; line-height: 1.5; }
+.choices-list { display: inline-flex; max-width: 100%; gap: 2px; padding: 3px; background: #eceff3; border-radius: 8px; overflow-x: auto; }
+.choices input { position: absolute; opacity: 0; }
+.choices label { position: relative; cursor: pointer; }
+.choices label span { display: block; padding: .35rem .7rem; border-radius: 6px; font-size: .875rem; white-space: nowrap; color: #3d4856; }
+.choices label:hover span { background: #dfe4ea; }
+.choices input:checked + span { background: #fff; color: var(--accent); font-weight: 700; box-shadow: 0 1px 2px rgba(20, 30, 50, .2); }
+.choices input:focus-visible + span, .rank:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.compare { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-bottom: .75rem; }
+.compare .note { margin: 0; }
+
+/* まとめ */
+.summary { padding-top: 1.25rem; }
+.summary h1 { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; font-size: 1.5rem; font-weight: 700; margin-bottom: .75rem; }
+.period { font-size: 1.1rem; font-weight: 500; color: var(--sub); }
+.tag { font-size: .72rem; font-weight: 500; padding: .1rem .5rem; border: 1px solid #c6ced8; border-radius: 99px; color: var(--sub); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-bottom: .5rem; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
+.kpi dt { font-size: .875rem; font-weight: 600; }
+.kpi dt small { margin-left: .5rem; font-weight: 400; color: var(--sub); }
+.kpi dd { margin: 0; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.kpi-value.negative { color: #c62f30; }
+.kpi-change { font-size: .8rem; color: var(--sub); }
+
+/* カード */
+.panel { height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.panel h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+.note { font-size: .8rem; color: var(--sub); margin-bottom: .5rem; }
+.status { font-size: .8rem; color: #b3261e; margin: 0; }
+.status:empty { display: none; }
+.more { margin-top: .75rem; font-size: .875rem; }
+.more summary { color: var(--accent); cursor: pointer; padding: .25rem 0; }
+.chart { height: 320px; }
+
+/* 順位 */
+.ranking { list-style: none; margin: 0; padding: 0; }
+.rank { display: grid; grid-template-columns: 9.5rem 1fr 4rem; align-items: center; gap: .5rem; width: 100%; padding: .32rem .4rem; border: 0; border-radius: 6px; background: none; font-size: .85rem; text-align: left; color: inherit; }
+.rank:hover { background: #f0f3f6; }
+.rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-track { position: relative; height: 12px; }
+.rank-bar { position: absolute; top: 0; bottom: 0; min-width: 1px; border-radius: 2px; background: #aab3bd; }
+.rank-bar.cut { padding-left: 2px; font-size: .75rem; line-height: 12px; font-weight: 700; color: #fff; }
+.rank-value { text-align: right; font-variant-numeric: tabular-nums; }
+.rank[aria-current] { background: var(--accent-soft); font-weight: 700; }
+.rank[aria-current] .rank-bar { background: #257de0; }
+
+/* 表 */
+th, td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; }
+.table-responsive { font-size: .875rem; }
+
+/* 自作のグラフ（折れ線、棒） */
+.plot-legend { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .8rem; color: #555; min-height: 1.3rem; }
+.dot, .dash, .square { display: inline-block; vertical-align: middle; margin-right: .35rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dash { width: 18px; height: 3px; }
+.plot { position: relative; flex: 1; min-height: 0; touch-action: pan-y; }
+.plot svg { position: absolute; inset: 0; }
+.plot text { font-size: 11px; fill: #666; }
+.plot .grid { stroke: #ececec; }
+.plot .cursor { stroke: #999; pointer-events: none; }
+.plot-tooltip {
+  position: absolute; top: 8px; padding: .35rem .6rem; font-size: .8rem; white-space: nowrap; pointer-events: none;
+  background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+.plot-tooltip > :first-child { font-weight: 700; }
+.plot .zero { stroke: #666; }
+.plot .hovered { fill: #f0f0f0; }
+.square { width: 10px; height: 10px; border-radius: 2px; }
+.plot .value { fill: #333; }
+.unit { margin-left: auto; }
+
+/* B/S。高さが金額に比例する（細すぎる区分は、文字が読める高さまで広げる） */
+.bs { display: flex; gap: 6px; height: 100%; }
+.bs-column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bs-title { text-align: center; font-size: .85rem; color: #555; margin-bottom: 4px; }
+.bs-stack { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.bs-block {
+  flex: 0 1 0; min-height: 1.4rem; overflow: hidden; display: flex; justify-content: space-between; align-items: center;
+  gap: .1rem .5rem; padding: 0 .75rem; font-size: .9rem; line-height: 1.2; color: #222; box-shadow: inset 0 0 0 1px #fff;
+}
+.asset-1 { background: #9dc8f7; }
+.asset-2 { background: #b6d5f8; }
+.asset-3 { background: #cce3fd; }
+.debt-1 { background: #f9b592; }
+.debt-2 { background: #fcd6c3; }
+.equity { background: #8fe0cd; }
+.deficit { background: repeating-linear-gradient(45deg, #fff 0 6px, #f8c9c9 6px 12px); }
+.bs-name { flex: 1; min-width: 0; }
+.bs-money { font-weight: 600; white-space: nowrap; }
+.bs-block small { width: 3.2em; text-align: right; }
+
+@media (max-width: 1100px) {
+  .kpi dt small { display: block; margin: 0; font-size: .75rem; }
+}
+@media (max-width: 767px) {
+  header.site span { display: none; }
+  .toolbar .label { display: none; }
+  .company, .company .form-select { width: 100%; min-width: 0; }
+  .toolbar .choices, .toolbar .choices-list { width: 100%; }
+  .toolbar .choices label { flex: 1; text-align: center; }
+  .toolbar .choices label span { padding: .35rem .3rem; font-size: .8rem; }
+  .compare .label { display: none; }
+  .kpis { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .kpi { padding: .6rem .7rem; }
+  .kpi-value { font-size: 1.2rem; }
+  .panel { padding: .75rem; }
+  .bs-block { flex-wrap: wrap; align-content: center; padding: 0 .4rem; font-size: .78rem; min-height: 2.3rem; }
+  .bs-name { flex-basis: 100%; }
+  .rank { grid-template-columns: 8.4rem 1fr 3.6rem; padding: .5rem .3rem; font-size: .8rem; }
+}
