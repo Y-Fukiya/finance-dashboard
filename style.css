@@ -43,14 +43,16 @@ main > h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 .75rem; }
 .kpi-change { font-size: .8rem; color: var(--sub); }
 
 /* カード */
-.panel { height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.panel { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
 .panel h3 { font-size: 1rem; font-weight: 700; margin: 0; }
 .note { font-size: .8rem; color: var(--sub); margin-bottom: .5rem; }
 .status { font-size: .8rem; color: #b3261e; margin: 0; }
 .status:empty { display: none; }
 .more { margin-top: .75rem; font-size: .875rem; }
 .more summary { color: var(--accent); cursor: pointer; padding: .25rem 0; }
-.chart { height: 320px; }
+/* 隣のカードが高いときは、余白を残さずグラフを伸ばす */
+.chart { flex: 1 0 320px; display: flex; flex-direction: column; }
+.chart > * { flex: 1; min-height: 0; }
 
 /* 順位 */
 .ranking { list-style: none; margin: 0; padding: 0; }
@@ -125,6 +127,7 @@ th:first-child, td:first-child { text-align: left; position: sticky; left: 0; }
   .kpi { padding: .6rem .7rem; }
   .kpi-value { font-size: 1.2rem; }
   .panel { padding: .75rem; }
+  .plot .value { font-size: 10px; letter-spacing: -.02em; }
   .bs-block { flex-wrap: wrap; align-content: center; padding: 0 .4rem; font-size: .78rem; min-height: 2.3rem; }
   .bs-name { flex-basis: 100%; }
   .rank { grid-template-columns: 8.4rem 1fr 3.6rem; padding: .5rem .3rem; font-size: .8rem; }
