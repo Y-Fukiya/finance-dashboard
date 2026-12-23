@@ -48,6 +48,7 @@ main > h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 .75rem; }
 .note { font-size: .8rem; color: var(--sub); margin-bottom: .5rem; }
 .status { font-size: .8rem; color: #b3261e; margin: 0; }
 .status:empty { display: none; }
+.download { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .75rem 0 0; font-size: .875rem; }
 .more { margin-top: .75rem; font-size: .875rem; }
 .more summary { color: var(--accent); cursor: pointer; padding: .25rem 0; }
 /* 隣のカードが高いときは、余白を残さずグラフを伸ばす */

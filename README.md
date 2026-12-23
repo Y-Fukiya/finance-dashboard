@@ -10,6 +10,10 @@
 - IFRS の会社の「営業利益」は、日本基準の会社と並べられるよう計算し直しており、会社の公表値とは違います。
 - 正確な数値は、各社の有価証券報告書で確認してください。投資の助言を目的としたものではありません。
 
+## データ
+
+全社の数字は [finance-statements.csv](finance-statements.csv)（1社1年度1行、UTF-8）にあります。列の意味は [finance-statements-columns.txt](finance-statements-columns.txt) を見てください。使うときは、上の出典と、加工したデータであることを書き添えてください。
+
 ## 使用しているソフトウェア
 
 [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt) に一覧とライセンス文があります。
